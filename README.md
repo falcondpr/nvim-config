@@ -1,5 +1,9 @@
 # Configuración de Neovim
 
+<p align="center">
+  <img src="./images/capture-1.png" alt="Captura de la configuración de Neovim" width="100%">
+</p>
+
 Configuración personal de **Neovim** pensada para trabajar en proyectos
 **React Native / TypeScript**, con autocompletado, LSP, formateo automático con
 **Biome**, explorador de archivos, búsqueda fuzzy y un terminal integrado.

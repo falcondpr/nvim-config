@@ -64,6 +64,8 @@ require("lazy").setup({
       map("n", "<leader>fb", builtin.buffers,     { desc = "Buffers abiertos" })
       map("n", "<leader>fr", builtin.oldfiles,    { desc = "Archivos recientes" })
       map("n", "<leader>fh", builtin.help_tags,   { desc = "Ayuda de nvim" })
+      map("n", "<leader>gs", builtin.git_status,  { desc = "Archivos modificados (git status)" })
+      map("n", "<leader>gc", builtin.git_commits, { desc = "Commits (git log)" })
     end,
   },
 

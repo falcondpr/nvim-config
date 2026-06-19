@@ -1,4 +1,4 @@
-# 🧩 Configuración de Neovim
+# Configuración de Neovim
 
 Configuración personal de **Neovim** pensada para trabajar en proyectos
 **React Native / TypeScript**, con autocompletado, LSP, formateo automático con
@@ -12,19 +12,19 @@ Configuración personal de **Neovim** pensada para trabajar en proyectos
 
 ---
 
-## 📑 Índice
+## Índice
 
-1. [Requisitos](#-1-requisitos)
-2. [Instalación](#-2-instalación)
-3. [Qué incluye](#-3-qué-incluye)
-4. [Comandos de los plugins](#-4-comandos-de-los-plugins)
-5. [Comandos básicos de navegación](#-5-comandos-básicos-de-navegación)
-6. [Mantenimiento](#-6-mantenimiento)
-7. [Notas y pendientes](#-7-notas-y-pendientes)
+1. [Requisitos](#1-requisitos)
+2. [Instalación](#2-instalación)
+3. [Qué incluye](#3-qué-incluye)
+4. [Comandos de los plugins](#4-comandos-de-los-plugins)
+5. [Comandos básicos de navegación](#5-comandos-básicos-de-navegación)
+6. [Mantenimiento](#6-mantenimiento)
+7. [Notas y pendientes](#7-notas-y-pendientes)
 
 ---
 
-## 🔧 1. Requisitos
+## 1. Requisitos
 
 ### Software base
 
@@ -45,16 +45,16 @@ Configuración personal de **Neovim** pensada para trabajar en proyectos
 | **Biome** | Formateo al guardar (`:w`) | Local del proyecto (`node_modules/.bin/biome`) o global `npm i -g @biomejs/biome` |
 | **typescript-language-server** | LSP de TypeScript (lo instala **Mason** solo) | automático, o `npm i -g typescript-language-server typescript` |
 
-> 💡 **Nerd Font:** después de instalarla, seleccioná `JetBrainsMono Nerd Font` como
+> **Nerd Font:** después de instalarla, seleccioná `JetBrainsMono Nerd Font` como
 > fuente de tu terminal (en Warp: *Settings → Appearance → Text → Font*).
 
-> ⚠️ **`tree-sitter` bajo `nvm`:** si lo instalás con `npm -g` sobre una versión de Node de
+> **`tree-sitter` bajo `nvm`:** si lo instalás con `npm -g` sobre una versión de Node de
 > `nvm`, al cambiar de versión puede desaparecer del PATH. Si Treesitter se queja,
 > reinstalalo con `npm install -g tree-sitter-cli` en la versión activa.
 
 ---
 
-## 🚀 2. Instalación
+## 2. Instalación
 
 ### Paso a paso
 
@@ -90,7 +90,7 @@ Configuración personal de **Neovim** pensada para trabajar en proyectos
    primera vez (`ensure_installed`). Podés verlo con `:Mason`. Si preferís, instalalo global:
    `npm i -g typescript-language-server typescript`.
 
-6. **Listo.** Reiniciá Neovim y abrí un proyecto. ✅
+6. **Listo.** Reiniciá Neovim y abrí un proyecto.
 
 ### Verificación rápida
 
@@ -103,7 +103,7 @@ Configuración personal de **Neovim** pensada para trabajar en proyectos
 
 ---
 
-## 📦 3. Qué incluye
+## 3. Qué incluye
 
 ### Opciones del editor
 
@@ -145,11 +145,11 @@ ve por detrás. Se reaplica sola al cambiar de colorscheme.
 
 ---
 
-## ⌨️ 4. Comandos de los plugins
+## 4. Comandos de los plugins
 
 > `<leader>` = **barra espaciadora**. Por ejemplo, `<leader>ff` significa `espacio` + `f` + `f`.
 
-### 🔭 Telescope — buscador fuzzy
+### Telescope — buscador fuzzy
 
 | Atajo | Acción |
 |---|---|
@@ -158,10 +158,12 @@ ve por detrás. Se reaplica sola al cambiar de colorscheme.
 | `<leader>fb` | Saltar entre buffers abiertos |
 | `<leader>fr` | Archivos recientes |
 | `<leader>fh` | Buscar en la ayuda de Neovim |
+| `<leader>gs` | Archivos modificados (git status) |
+| `<leader>gc` | Commits del proyecto (git log) |
 
 Dentro del buscador: `Ctrl-n` / `Ctrl-p` (o flechas) para moverse · `Enter` abre · `Esc` cierra.
 
-### 🌿 gitsigns — cambios de git
+### gitsigns — cambios de git
 
 | Atajo | Acción |
 |---|---|
@@ -170,7 +172,7 @@ Dentro del buscador: `Ctrl-n` / `Ctrl-p` (o flechas) para moverse · `Enter` abr
 | `<leader>gr` | Deshacer ese bloque de cambios |
 | `<leader>gb` | Ver `git blame` de la línea |
 
-### 🗂️ neo-tree — explorador de archivos
+### neo-tree — explorador de archivos
 
 | Atajo / tecla | Acción |
 |---|---|
@@ -184,7 +186,7 @@ Dentro del buscador: `Ctrl-n` / `Ctrl-p` (o flechas) para moverse · `Enter` abr
 | `Ctrl-w h` | Saltar del árbol al código |
 | `q` | Cerrar el árbol |
 
-### 📑 bufferline — pestañas de buffers
+### bufferline — pestañas de buffers
 
 | Atajo | Acción |
 |---|---|
@@ -192,7 +194,7 @@ Dentro del buscador: `Ctrl-n` / `Ctrl-p` (o flechas) para moverse · `Enter` abr
 | `Shift-h` | Buffer anterior |
 | `<leader>bd` | Cerrar el buffer actual (sin romper el layout) |
 
-### 🧠 LSP de TypeScript (`ts_ls`)
+### LSP de TypeScript (`ts_ls`)
 
 Disponibles al abrir un archivo `.ts` / `.tsx` / `.js`:
 
@@ -208,7 +210,7 @@ Disponibles al abrir un archivo `.ts` / `.tsx` / `.js`:
 | `[d` / `]d` | Diagnóstico anterior / siguiente |
 | `<leader>ld` | Ver el diagnóstico (error) bajo el cursor |
 
-### 💡 nvim-cmp — autocompletado
+### nvim-cmp — autocompletado
 
 | Tecla (en modo inserción) | Acción |
 |---|---|
@@ -218,7 +220,7 @@ Disponibles al abrir un archivo `.ts` / `.tsx` / `.js`:
 
 Fuentes: **LSP** (tipos/métodos reales), palabras del buffer, rutas y snippets.
 
-### 🎨 conform — formateo con Biome
+### conform — formateo con Biome
 
 | Atajo | Acción |
 |---|---|
@@ -228,7 +230,7 @@ Fuentes: **LSP** (tipos/métodos reales), palabras del buffer, rutas y snippets.
 Hace **formato + organiza imports + fixes seguros de lint**, respetando el `biome.json` del
 proyecto. Usa el binario local de `node_modules/.bin/biome`.
 
-### 🖥️ toggleterm — terminal integrado
+### toggleterm — terminal integrado
 
 | Atajo | Acción |
 |---|---|
@@ -238,7 +240,7 @@ proyecto. Usa el binario local de `node_modules/.bin/biome`.
 
 Dentro del terminal: `Esc` o `Ctrl-\` para volver al editor.
 
-### ✨ Funcionan solos (sin atajos)
+### Funcionan solos (sin atajos)
 
 - **nvim-treesitter** → mejor resaltado de sintaxis.
 - **nvim-autopairs** → cierra paréntesis/llaves/comillas automáticamente.
@@ -246,7 +248,7 @@ Dentro del terminal: `Esc` o `Ctrl-\` para volver al editor.
 
 ---
 
-## 🧭 5. Comandos básicos de navegación
+## 5. Comandos básicos de navegación
 
 > Recordatorio de Vim para quien viene de otros editores.
 
@@ -302,7 +304,7 @@ Dentro del terminal: `Esc` o `Ctrl-\` para volver al editor.
 
 ---
 
-## 🛠️ 6. Mantenimiento
+## 6. Mantenimiento
 
 | Comando | Para qué |
 |---|---|
@@ -330,7 +332,7 @@ cd ~/.local/share/nvim/lazy/telescope.nvim && git checkout master && git pull
 
 ---
 
-## 📝 7. Notas y pendientes
+## 7. Notas y pendientes
 
 - **Treesitter rama `main`:** usa la API nueva (`require("nvim-treesitter").install({...})` +
   `vim.treesitter.start`). Por eso Telescope va en `master` (la `0.1.x` usaba una API vieja
@@ -343,4 +345,4 @@ cd ~/.local/share/nvim/lazy/telescope.nvim && git checkout master && git pull
 
 ---
 
-<p align="center"><sub>Hecho con 💙 sobre Neovim · <code>&lt;leader&gt;</code> = espacio</sub></p>
+<p align="center"><sub>Hecho sobre Neovim · <code>&lt;leader&gt;</code> = espacio</sub></p>

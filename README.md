@@ -1,19 +1,20 @@
-# Neovim para gente de VSCode
+# nvim-config
 
-Base mínima de **Neovim 0.12+**: explorador a la derecha, buscador de archivos y de texto, y source control. Nada más. Todo lo demás se agrega de a una cosa por vez.
+A minimal Neovim setup: file explorer on the right, file and text search, and source control. Everything else gets added one piece at a time.
 
-- **Tecla líder:** barra espaciadora (`<leader>` = `espacio`)
-- **Plugins:** lazy.nvim (se autoinstala), telescope, neo-tree, gitsigns, treesitter, catppuccin
+- **Neovim:** 0.12+
+- **Leader key:** `<Space>`
+- **Plugins:** lazy.nvim (bootstraps itself), telescope, neo-tree, gitsigns, treesitter, catppuccin
 
-## Requisitos
+## Requirements
 
 ```bash
 brew install neovim ripgrep fd
 npm install -g tree-sitter-cli
-brew install --cask font-jetbrains-mono-nerd-font   # y elegirla en la terminal
+brew install --cask font-jetbrains-mono-nerd-font   # then select it in your terminal
 ```
 
-## Instalación
+## Install
 
 ```bash
 mv ~/.config/nvim ~/.config/nvim.bak 2>/dev/null
@@ -21,89 +22,87 @@ git clone https://github.com/falcondpr/nvim-config ~/.config/nvim
 nvim
 ```
 
-La primera vez se instalan los plugins y se compilan los parsers de treesitter. Esperá a que termine y reiniciá.
+Plugins install and treesitter parsers compile on first launch. Wait for it to finish, then restart.
 
-Para probarla sin tocar tu config actual: cloná en `~/.config/nvim-simple` y abrí con `NVIM_APPNAME=nvim-simple nvim`.
+To try it without touching your current config, clone into `~/.config/nvim-simple` and run `NVIM_APPNAME=nvim-simple nvim`.
 
-## Atajos
+## Keymaps
 
-### Buscar
+### Search
 
-| Atajo | Acción |
+| Key | Action |
 |---|---|
-| `<leader>ff` o `Ctrl-p` | Buscar archivos por nombre |
-| `<leader>fg` | Buscar texto en todo el proyecto |
-| `<leader>fb` | Buffers abiertos |
-| `<leader>fr` | Archivos recientes |
+| `<leader>ff` / `Ctrl-p` | Find files |
+| `<leader>fg` | Search text in the project |
+| `<leader>fb` | Open buffers |
+| `<leader>fr` | Recent files |
 
-Dentro del buscador: `Ctrl-n` / `Ctrl-p` para moverte, `Enter` abre, `Esc` cierra.
+Inside a picker: `Ctrl-n` / `Ctrl-p` to move, `Enter` to open, `Esc` to close.
 
-### Explorador (a la derecha)
+### Explorer (right side)
 
-| Atajo | Acción |
+| Key | Action |
 |---|---|
-| `<leader>e` | Abrir / cerrar el explorador |
-| `<leader>E` | Mostrar el archivo actual en el árbol |
-| `a` / `d` / `r` | Crear / borrar / renombrar |
-| `c` / `x` / `p` | Copiar / cortar / pegar |
-| `H` | Mostrar / ocultar archivos ocultos |
-| `Enter` | Abrir archivo / expandir carpeta (`espacio` queda libre para la tecla líder) |
-| `Ctrl-w h` | Volver al código |
-| `q` | Cerrar |
-
-Arriba del panel hay dos pestañas clickeables: **Archivos** y **Git**.
+| `<leader>e` | Toggle explorer |
+| `<leader>E` | Reveal current file |
+| `Enter` | Open file / expand folder |
+| `a` / `d` / `r` | Create / delete / rename |
+| `c` / `x` / `p` | Copy / cut / paste |
+| `H` | Toggle hidden files |
+| `Ctrl-w h` | Back to the editor |
+| `q` | Close |
 
 ### Source control
 
-| Atajo | Acción |
+| Key | Action |
 |---|---|
-| `<leader>gg` | Lista plana de archivos modificados, con preview del diff |
-| `<leader>gt` | Panel de source control en árbol (a la derecha) |
+| `<leader>gg` | Flat list of modified files with diff preview |
+| `<leader>gt` | Source control tree panel (right side) |
 
-En la lista de `<leader>gg`: escribí para filtrar, `Enter` abre el archivo, `Tab` hace stage / unstage.
+In the `<leader>gg` list: type to filter, `Enter` opens the file, `Tab` stages / unstages.
 
-En el panel de `<leader>gt`: `ga` stage del archivo · `gu` unstage · `A` stage de todo · `gr` descartar cambios · `gc` commit · `gp` push · `gg` commit + push.
+In the `<leader>gt` panel: `ga` stage file, `gu` unstage, `A` stage all, `gr` discard changes, `gc` commit, `gp` push, `gg` commit and push.
 
-En el código (gitsigns):
+In the editor (gitsigns):
 
-| Atajo | Acción |
+| Key | Action |
 |---|---|
-| `]c` / `[c` | Siguiente / anterior cambio |
-| `<leader>gp` | Previsualizar el cambio |
-| `<leader>gr` | Deshacer el cambio |
-| `<leader>gd` | Diff del archivo contra el índice |
-| `<leader>gb` | Blame de la línea |
+| `]c` / `[c` | Next / previous change |
+| `<leader>gp` | Preview change |
+| `<leader>gr` | Reset change |
+| `<leader>gd` | Diff against the index |
+| `<leader>gb` | Blame line |
 
 ### General
 
-| Atajo | Acción |
+| Key | Action |
 |---|---|
-| `Ctrl-s` | Guardar |
-| `Esc` | Limpiar el resaltado de búsqueda |
-| `Shift-l` / `Shift-h` | Buffer siguiente / anterior |
-| `<leader>bd` | Cerrar buffer sin romper el layout |
+| `Ctrl-s` | Save |
+| `Esc` | Clear search highlight |
+| `Shift-l` / `Shift-h` | Next / previous buffer |
+| `<leader>bd` | Close buffer, keep the layout |
 
-## Estructura
+## Structure
 
 ```
-init.lua              leader + carga de módulos
-lua/options.lua       opciones del editor
-lua/keymaps.lua       atajos generales
-lua/lazy-setup.lua    bootstrap de lazy.nvim
-lua/plugins/*.lua     un archivo por plugin (lazy los importa solos)
+init.lua              leader key and module loading
+lua/options.lua       editor options
+lua/keymaps.lua       general keymaps
+lua/lazy-setup.lua    lazy.nvim bootstrap
+lua/plugins/*.lua     one file per plugin
 ```
 
-Para sumar algo nuevo: un archivo nuevo en `lua/plugins/` que devuelva la spec del plugin.
+To add a plugin, create a file in `lua/plugins/` that returns its spec.
 
-## Rendimiento
+## Performance
 
-El panel de árbol de source control (`<leader>gt`) corre `git status` sin `--ignored` (hook `before_git_status` en `lua/plugins/neo-tree.lua`). Con el default de neo-tree, en un monorepo con `node_modules` grande tardaba ~2 s en abrir.
+The source control tree panel runs `git status` without `--ignored` (a `before_git_status` hook in `lua/plugins/neo-tree.lua`). With neo-tree's default, a monorepo with a large `node_modules` took about 2 s to open it.
 
-## Lo que no está (a propósito)
+## Not included
 
-Se agrega cuando haga falta, de a uno:
+To be added one at a time, when needed:
 
-1. LSP (`vim.lsp.config` + `vim.lsp.enable`, con servidores instalados por brew/npm)
-2. Autocompletado (Neovim 0.12 trae `vim.lsp.completion` nativo)
-3. Formateo al guardar (conform + Biome)
-4. Statusline, tabs de buffers, terminal integrada
+1. LSP (`vim.lsp.config` and `vim.lsp.enable`, servers installed with brew or npm)
+2. Completion (Neovim 0.12 ships native `vim.lsp.completion`)
+3. Format on save (conform and Biome)
+4. Statusline, buffer tabs, integrated terminal

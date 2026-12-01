@@ -12,7 +12,6 @@ return {
       map("[c", function() gs.nav_hunk("prev") end, "Cambio anterior")
       map("<leader>gp", gs.preview_hunk, "Previsualizar cambio")
       map("<leader>gr", gs.reset_hunk, "Deshacer cambio")
-      map("<leader>gd", gs.diffthis, "Diff contra el índice")
       map("<leader>gb", function() gs.blame_line({ full = true }) end, "Blame de la línea")
     end,
   },

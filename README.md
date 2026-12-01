@@ -4,7 +4,7 @@ A minimal Neovim setup: file explorer on the right, file and text search, and so
 
 - **Neovim:** 0.12+
 - **Leader key:** `<Space>`
-- **Plugins:** lazy.nvim (bootstraps itself), telescope, neo-tree, gitsigns, treesitter, catppuccin
+- **Plugins:** lazy.nvim (bootstraps itself), telescope, neo-tree, gitsigns, diffview, treesitter, catppuccin
 
 ## Requirements
 
@@ -58,6 +58,9 @@ Inside a picker: `Ctrl-n` / `Ctrl-p` to move, `Enter` to open, `Esc` to close.
 |---|---|
 | `<leader>gg` | Flat list of modified files with diff preview |
 | `<leader>gt` | Source control tree panel (right side) |
+| `<leader>gd` | Side-by-side diff of uncommitted changes (diffview) |
+| `<leader>gh` | History of the current file |
+| `<leader>gq` | Close the diff view |
 
 In the `<leader>gg` list: type to filter, `Enter` opens the file, `Tab` stages / unstages.
 
@@ -70,7 +73,6 @@ In the editor (gitsigns):
 | `]c` / `[c` | Next / previous change |
 | `<leader>gp` | Preview change |
 | `<leader>gr` | Reset change |
-| `<leader>gd` | Diff against the index |
 | `<leader>gb` | Blame line |
 
 ### General
@@ -80,7 +82,7 @@ In the editor (gitsigns):
 | `Ctrl-s` | Save |
 | `Esc` | Clear search highlight |
 | `Shift-l` / `Shift-h` | Next / previous buffer |
-| `<leader>bd` | Close buffer, keep the layout |
+| `<leader>bd` / `:bd` | Close buffer, keep the layout |
 
 ## Structure
 

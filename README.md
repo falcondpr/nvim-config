@@ -4,7 +4,7 @@ A minimal Neovim setup: file explorer on the right, file and text search, and so
 
 - **Neovim:** 0.12+
 - **Leader key:** `<Space>`
-- **Plugins:** lazy.nvim (bootstraps itself), telescope, neo-tree, gitsigns, diffview, treesitter, catppuccin
+- **Plugins:** lazy.nvim (bootstraps itself), telescope, neo-tree, gitsigns, diffview, treesitter, gruvbox
 
 ## Requirements
 
